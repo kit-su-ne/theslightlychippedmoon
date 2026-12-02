@@ -225,7 +225,7 @@ a:hover {
 .product-photo {
   display: block;
   width: 100%;
-  max-width: 260px; /* Reduced from 480px */
+  max-width: 360px; /* Reduced from 480px */
   height: auto;
   border-radius: 8px;
   margin: 0 auto 1rem;
