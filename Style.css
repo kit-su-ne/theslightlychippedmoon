@@ -1,11 +1,12 @@
 :root {
   --bg: #423366;
+  --bg-card: rgba(21, 1, 36, 0.45);
   --fg: #e6edf3;
-  --accent: #f59e0b; /* A warm, moon-like color */
-  --accent-light: #fbbf24; /* Lighter shade for highlights */
-  --border: #30363d;
-  --font: "Inter", "Segoe UI", sans-serif;
-  --footer-text: #aaa;
+  --accent: #f59e0b; /* Warm moon gold */
+  --accent-light: #fbbf24;
+  --border: rgba(255, 255, 255, 0.14);
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --footer-text: #bbb;
 }
 
 * {
@@ -14,69 +15,116 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font);
-  line-height: 1.6;
+  line-height: 1.65;
   display: flex;
   flex-direction: column;
   align-items: center;
   min-height: 100vh;
-  padding: 2rem;
+  overflow-x: hidden;
   opacity: 0;
-  animation: fadeIn 0.8s ease-in forwards;
+  animation: fadeIn 0.6s ease-out forwards;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Accessibility: Keyboard Focus Ring */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+/* Sticky Navigation Bar */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(45, 32, 74, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 1rem;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  list-style: none;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.nav-links a {
+  color: var(--fg);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  transition: background 0.2s ease, color 0.2s ease;
+  display: inline-block;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent-light);
+  background: rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+}
+
+.nav-links a.active {
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Header */
 header {
   text-align: center;
-  border-bottom: 2px solid #333; /* Change color/thickness as you like */
-  padding-bottom: 20px;          /* Adds space between text and the line */
-  margin-bottom: 30px;           /* Adds space between the line and your bio */
+  width: 100%;
+  max-width: 960px;
+  padding: 2rem 1rem 1.25rem;
 }
 
 header h1 {
-  font-size: clamp(2rem, 8vw, 3rem); /* Fluid typography: shrinks on mobile */
+  font-size: clamp(1.85rem, 6vw, 2.85rem);
   color: var(--accent);
-  margin-bottom: 0.5rem;
-  text-shadow: 0 0 10px var(--accent-light);
+  margin-bottom: 0.4rem;
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
 }
 
 header p {
   color: var(--accent-light);
   font-weight: 500;
-  font-size: 1.2rem;
-}
-
-.banner-image {
-  display: block;        /* Ensures it stays on its own line */
-  margin: 0 auto 3rem;   /* Top: 0, Left/Right: auto (centers it), Bottom: 3rem */
-  background-size: 600px 200px;
-  background-position: center;
-  background-repeat: no-repeat;
-  margin-bottom: 3rem; /* Space between banner and main content */
-  border-radius: 12px; /* Optional: to match main content rounding */
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* Optional: subtle shadow */
-}
-
-main {
-  max-width: 800px;
-  width: 90%;          /* This allows it to shrink on small screens */
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 2rem;       /* Slightly reduced padding for mobile */
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  font-size: 1.1rem;
   text-align: center;
 }
 
+/* Main Container */
+main {
+  max-width: 960px;
+  width: 92%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
 section {
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
   padding-bottom: 2rem;
   border-bottom: 1px solid var(--border);
 }
@@ -88,21 +136,32 @@ section:last-child {
 }
 
 h2 {
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 4vw, 1.9rem);
   color: var(--accent-light);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   text-align: center;
 }
 
+h3 {
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin: 1.25rem 0 0.75rem;
+}
+
 p {
-  margin-bottom: 1rem;
-  text-align: left; /* Align text to the left for better readability */
+  margin-bottom: 0.9rem;
+  text-align: left;
+}
+
+.section-intro {
+  text-align: center;
+  margin-bottom: 1.5rem;
 }
 
 a {
   color: var(--accent-light);
   text-decoration: none;
-  transition: 0.2s ease-in-out;
+  transition: color 0.2s ease;
 }
 
 a:hover {
@@ -110,135 +169,120 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Profile Photo */
-.profile-photo {
-  display: block;
-  max-width: 200px;
-  height: auto;
-  border-radius: 50%;
-  margin: 1rem auto;
-  border: 4px solid var(--accent);
-  box-shadow: 0 0 15px var(--accent-light);
-}
-
-/* Work Items */
-.work-item {
-  margin-bottom: 2rem;
-  padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 10px;
-  border: 1px solid var(--border);
-}
-
-.work-item h3 {
-  color: var(--accent);
-  margin-bottom: 0.8rem;
-  font-size: 1.6rem;
-}
-
-.product-photo {
-  display: block;
-  width: 70%;         /* Changed from 800px to 100% */
-  max-width: 600px;    /* Keeps it from getting too huge on desktop */
-  height: auto;
-  border-radius: 8px;
-  margin: 1rem auto;
-  border: 2px solid var(--border);
-}
-
-/* Merchandise Grid */
-.merch-grid {
-  display: grid;
-  /* On desktop, it will try to fit items in a smaller space */
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
-  gap: 1.5rem;
-  margin: 2rem auto; /* Centers the grid */
-  
-  /* The size constraint */
-  width: 30%; 
-  min-width: 280px; /* Safety: prevents it from disappearing on small screens */
-}
-
-/* Responsive adjustment */
-@media (max-width: 1024px) {
-  .merch-grid {
-    width: 40%; /* Medium screens (tablets) */
-  }
-}
-
-@media (max-width: 600px) {
-  .merch-grid {
-    width: 50%; /* Mobile screens: take up full width for readability */
-  }
-}
-
-.merch-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden; /* Keeps the image corners rounded */
-  transition: transform 0.3s ease;
-}
-
-.merch-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--accent);
-}
-
-.merch-photo {
-  width: 100%;
-  height: auto;
-  object-fit: cover; /* This crops the photo to fit the box perfectly */
-  border-bottom: 1px solid var(--border);
-}
-
-.merch-info {
-  padding: 1.5rem;
-  text-align: center;
-}
-
-.merch-info h3 {
-  font-size: 1.2rem;
-  color: var(--accent);
-  margin-bottom: 0.5rem;
-}
-
-.merch-info p {
-  font-size: 0.9rem;
-  text-align: center; /* Overriding your general p {text-align: left} */
-  margin-bottom: 1.2rem;
-}
-
-/* Social Media Links */
-.social-links {
+/* Button Groups & Buttons */
+.btn-group {
   display: flex;
-  justify-content: center;
-  gap: 1rem;
   flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.btn-group.centered {
+  justify-content: center;
 }
 
 .btn {
   display: inline-block;
   background: var(--accent);
-  color: #000;
-  padding: 0.8rem 1.6rem;
+  color: #111;
+  padding: 0.65rem 1.2rem;
   border-radius: 8px;
-  font-weight: bold;
-  transition: 0.2s ease-in-out;
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: background 0.2s ease, transform 0.2s ease;
   text-decoration: none;
-  box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(245, 158, 11, 0.25);
 }
 
 .btn:hover {
   background: var(--accent-light);
+  color: #000;
   transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(251, 191, 36, 0.4);
+  text-decoration: none;
+}
+
+/* Work & Project Cards */
+.work-item {
+  margin-bottom: 1.75rem;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.work-item:last-child {
+  margin-bottom: 0;
+}
+
+.work-item h3 {
+  margin-top: 0;
+  font-size: 1.45rem;
+  text-align: center;
+}
+
+.product-photo {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 8px;
+  margin: 0 auto 1rem;
+  border: 1px solid var(--border);
+}
+
+/* Responsive Image Grids (Deck Previews, WIPs, Fanart) */
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.preview-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.preview-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.preview-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.preview-caption {
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--accent-light);
+  text-align: center;
+  margin: 0;
+}
+
+/* Tarot Page Boxes (Unified with Color Scheme) */
+.info-box {
+  background: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: 10px;
+  border-left: 4px solid var(--accent);
+}
+
+.info-box p:last-child {
+  margin-bottom: 0;
 }
 
 /* Footer */
 footer {
   margin-top: auto;
-  padding: 2rem 0;
+  padding: 1.5rem 1rem;
   font-size: 0.9rem;
   color: var(--footer-text);
   border-top: 1px solid var(--border);
@@ -246,122 +290,45 @@ footer {
   text-align: center;
 }
 
-/*Current involvements*/
-#current {
-  background-color: #404040;
-  padding: 20px;
-  border-radius: 8px;
-  border-left: 5px solid #555; /* A vertical accent line */
-  margin: 20px 0;
+footer p {
+  text-align: center;
+  margin: 0;
 }
 
-#current h2 {
-  margin-top: 0;
-  font-size: 1.5rem;
-}
-
-#current p {
-  margin-bottom: 10px;
-  line-height: 1.6;
-}
-
-/*past involvements*/
-#past {
-  background-color: #150124;
-  padding: 20px;
-  border-radius: 8px;
-  border-left: 5px double #555; /* A vertical accent line */
-  margin: 20px 0;
-}
-
-#past h2 {
-  margin-top: 0;
-  font-size: 1.5rem;
-}
-
-#past p {
-  margin-bottom: 10px;
-  line-height: 1.6;
-}
-
-@media (max-width: 600px) {
-  body {
-    padding: 1rem;     /* Less edge padding on phones */
-  }
-  
-  main {
-    padding: 1.5rem;   /* Save space inside the container */
-  }
-
-  .btn {
-    display: block;    /* Stack buttons vertically on very small screens */
-    margin-bottom: 0.5rem;
-    width: 100%;
-  }
-}
-
-
-/* Sticky Navigation Bar Container */
-.site-nav {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  width: 100%;
-  background: rgba(66, 51, 102, 0.92); /* Higher opacity for legibility over scrolling text */
-  backdrop-filter: blur(10px);          /* Smooth frosted-glass blur */
-  border-bottom: 1px solid var(--border);
-  padding: 0.6rem 1rem;
-  margin-bottom: 1.5rem;
-}
-
-/* Nav Links Layout */
-.nav-links {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap; /* Allows items to cleanly flow into a second line if the screen is tiny */
-  gap: 0.8rem;
-  list-style: none;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0;
-}
-
-/* Individual Links */
-.nav-links a {
-  color: var(--fg);
-  font-weight: 600;
-  font-size: 0.95rem;
-  padding: 0.5rem 0.8rem; /* Comfortable touch target for mobile fingers */
-  border-radius: 6px;
-  transition: all 0.2s ease-in-out;
-  display: inline-block;
-  white-space: nowrap; /* Prevents text from breaking mid-word */
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--accent-light);
-  background: rgba(255, 255, 255, 0.1);
-  text-decoration: none;
-}
-
-.nav-links a.active {
-  border-bottom: 2px solid var(--accent);
-}
-
-/* Mobile Adjustments for Small Screens (Phones) */
+/* Mobile Adjustments */
 @media (max-width: 600px) {
   .site-nav {
-    padding: 0.5rem 0.5rem;
+    padding: 0.45rem;
   }
-  
+
   .nav-links {
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
 
   .nav-links a {
     font-size: 0.85rem;
-    padding: 0.4rem 0.6rem; /* Ensures links stay easy to tap without overlapping */
+    padding: 0.35rem 0.6rem;
+  }
+
+  header {
+    padding: 1.25rem 1rem 1rem;
+  }
+
+  main {
+    width: 95%;
+    padding: 1.25rem;
+  }
+
+  .work-item,
+  .info-box {
+    padding: 1rem;
+  }
+
+  .btn-group {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
   }
 }
